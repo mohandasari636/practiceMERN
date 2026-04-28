@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #134e5e, #71b280);
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        #op {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 16px;
+            padding: 30px 40px;
+            color: #fff;
+            font-size: 17px;
+            max-width: 480px;
+            text-align: center;
+            line-height: 1.7;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+        }
+    </style>
+</head>
+<body>
+    <div id="op"></div>
+
+    <script>
+        const person = [
+            { name : "Mohan", age : 20 },
+            { name : "Suresh", age : 30 },
+            { name : "Raju", age : 25 },
+            { name : "Seetha", age : 87}];
+
+        function display(){
+            var minAgeName = "";
+            var maxAgeName = "";
+
+            let maxAge = person[0].age;
+            let minAge = person[0].age;
+
+            for(let i=1; i<person.length; i++){
+                if(person[i].age > maxAge){
+                    maxAge = person[i].age;
+                }
+                if(person[i].age < minAge){
+                    minAge = person[i].age;
+                }
+            }
+
+            const result = maxAge - minAge;
+
+            for(let i=0; i<person.length; i++){
+                if(person[i].age === maxAge){
+                    maxAgeName = person[i].name;
+                }
+                if(person[i].age === minAge){
+                    minAgeName = person[i].name;
+                }
+            }
+            document.getElementById("op").textContent = `The difference between the oldest and youngest person is: ${result} years (${maxAgeName} is the oldest, ${minAgeName} is the youngest).`;
+        }
+        display();
+    </script>
+</body>
+</html>

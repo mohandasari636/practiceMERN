@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div>
+        <p id="op"></p>
+    </div>
+    <script>
+        const students = [
+            { name : "Mohan", scores : [85, 90, 98] },
+            { name : "Raju", scores : [92, 88, 95] },
+            { name : "Suresh", scores : [80, 85, 82] },
+            { name : "Raja", scores : [95, 98, 100]}
+        ];
+
+        // Display the students with high performance
+        function displayHighPerformers() {
+            const highPerformers = students.filter(student => {
+                const averageScore = student.scores.reduce((a, b) => a + b, 0) / student.scores.length;
+                return averageScore >= 90;
+            });
+
+            const result = highPerformers.map(student => student.name).join(', ');
+            const scores = highPerformers.map(student => {
+                const averageScore = student.scores.reduce((a, b) => a + b, 0) / student.scores.length;
+                return `${student.name}: ${averageScore.toFixed(2)}`;
+            }).join('; ');
+            document.getElementById("op").textContent = `High performing students: ${result}\nAverage Scores: ${scores}`;
+        }
+
+        displayHighPerformers();
+
+        const fruits = [{"Apple": 500}, {"Banana": 300}, {"Cherry": 200}, {"Date": 150}, {"Elderberry": 100}];
+
+        let text = "";
+        for(let [fruit, value] of Object.entries(fruits)){
+            text += `${fruit}: ${value}\n`;
+        }
+        document.getElementById("op").textContent = text;
+
+        function Person(first, last, age, eye){
+            this.firstName = first;
+            this.lastName = last;
+            this.age = age;
+            this.eyeColor = eye;
+        }
+
+        const myFather = new Person("John", "Doe", 50, "blue");
+        const myMother = new Person("Sally", "Rally", 48, "green");
+        Person.prototype.nationality = "Indian";
+        document.getElementById("op").textContent = `My father's name is ${myFather.firstName} ${myFather.lastName}, he is ${myFather.age} years old and has ${myFather.eyeColor} eyes. My mother's name is ${myMother.firstName} ${myMother.lastName}, she is ${myMother.age} years old and has ${myMother.eyeColor} eyes.`;
+    </script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html>
+<head>
+<title>CSS Selectors Example</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+p { color: #2e3a8c; }
+.highlight { background-color: #dce3ff; border-left: 4px solid #4a55d4; padding-left: 8px; }
+#unique { font-weight: bold; color: #1a1f5e; }
+
+.sidebar {
+  background-color: #1a1f5e !important;
+  min-height: 100vh;
+}
+.sidebar .nav-link {
+  color: #dce3ff !important;
+  transition: background 0.2s;
+}
+.sidebar .nav-link:hover {
+  background-color: #2e3a8c;
+  border-radius: 6px;
+}
+.sidebar h5 {
+  color: #aab4ff;
+}
+.col.p-4 {
+  background-color: #eef1ff !important;
+}
+h1 {
+  color: #1a1f5e;
+  font-weight: 700;
+}
+footer {
+  background-color: #1a1f5e !important;
+}
+.btn-secondary {
+  background-color: #2e3a8c;
+  border-color: #2e3a8c;
+}
+.btn-secondary:hover {
+  background-color: #4a55d4;
+  border-color: #4a55d4;
+}
+</style>
+</head>
+<body>
+<div class="container-fluid">
+  <div class="row flex-nowrap">
+    <div class="col-auto col-md-3 col-xl-2 px-sm-2 px-0 sidebar">
+      <div class="d-flex flex-column px-3 pt-2">
+        <a href="assignment1.html" class="btn btn-secondary mb-3">Back to Home</a>
+        <h5>Topics</h5>
+        <ul class="nav flex-column">
+          <li><a href="selectors.html" class="nav-link text-white">Selectors</a></li>
+          <li><a href="boxmodel.html" class="nav-link text-white">Box Model</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="col p-4">
+      <h1>CSS Selectors Example</h1>
+      <p>This is a normal paragraph.</p>
+      <p class="highlight">This paragraph uses a class selector.</p>
+      <p id="unique">This paragraph uses an ID selector.</p>
+    </div>
+  </div>
+</div>
+<footer class="text-white text-center p-3 fixed-bottom">
+  © 2026 Static Website
+</footer>
+</body>
+</html>

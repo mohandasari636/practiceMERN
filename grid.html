@@ -1,0 +1,235 @@
+<!doctype html>
+<html>
+<head>
+<title>Assignment Static Website</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #eef2ff;
+}
+
+.sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    background: linear-gradient(180deg, #1e3a5f, #2563eb);
+}
+
+.sidebar .nav-link {
+    color: #bfdbfe;
+    transition: background 0.3s;
+}
+
+.sidebar .nav-link:hover {
+    background-color: #1d4ed8;
+    border-radius: 5px;
+    color: #fff;
+}
+
+.sidebar .fs-5 {
+    color: #93c5fd;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.main-content {
+    padding: 28px;
+    background: #eef2ff;
+    min-height: 100vh;
+    padding-bottom: 100px;
+}
+
+.main-content h1 {
+    color: #1e3a5f;
+    font-weight: 800;
+}
+
+.main-content .lead {
+    color: #475569;
+}
+
+.btn-secondary {
+    background: #1e3a5f !important;
+    border: none !important;
+    color: #bfdbfe !important;
+}
+
+.btn-secondary:hover {
+    background: #2563eb !important;
+    color: #fff !important;
+}
+
+/* Accordion */
+.accordion-button:not(.collapsed) {
+    background: linear-gradient(90deg, #1e3a5f, #2563eb);
+    color: white;
+    font-weight: 600;
+}
+
+.accordion-button:focus {
+    box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.25);
+}
+
+.accordion-item {
+    border: 1px solid #c7d2fe;
+    border-radius: 10px !important;
+    margin-bottom: 10px;
+    overflow: hidden;
+}
+
+.accordion-body a {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.accordion-body a:hover {
+    color: #1e3a5f;
+    text-decoration: underline;
+}
+
+/* Footer */
+footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(90deg, #1e3a5f, #2563eb) !important;
+}
+
+footer a {
+    color: #bfdbfe !important;
+}
+
+footer a:hover {
+    color: #fff !important;
+}
+</style>
+</head>
+<body>
+<div class="container-fluid">
+  <div class="row flex-nowrap">
+    <div class="col-auto col-md-3 col-xl-2 px-sm-2 px-0 sidebar">
+      <div class="d-flex flex-column align-items-center align-items-sm-start px-3 pt-2">
+        <a href="assignment1.html" class="d-flex align-items-center pb-3 mb-md-0 me-md-auto text-white text-decoration-none">
+          <span class="fs-5 d-none d-sm-inline">Topics</span>
+        </a>
+        <ul class="nav nav-pills flex-column mb-sm-auto mb-0 align-items-center align-items-sm-start" id="menu">
+          <li>
+            <a href="#htmlSubmenu" data-bs-toggle="collapse" class="nav-link px-0">
+              <span class="ms-1">HTML</span>
+            </a>
+            <ul class="collapse nav flex-column ms-3" id="htmlSubmenu" data-bs-parent="#menu">
+              <li><a href="list.html" class="nav-link px-0">List</a></li>
+              <li><a href="table.html" class="nav-link px-0">Table</a></li>
+              <li><a href="form.html" class="nav-link px-0">Form</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="#cssSubmenu" data-bs-toggle="collapse" class="nav-link px-0">
+              <span class="ms-1">CSS</span>
+            </a>
+            <ul class="collapse nav flex-column ms-3" id="cssSubmenu" data-bs-parent="#menu">
+              <li><a href="selectors.html" class="nav-link px-0">Selectors</a></li>
+              <li><a href="boxmodel.html" class="nav-link px-0">Box Model</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="#bootstrapSubmenu" data-bs-toggle="collapse" class="nav-link px-0">
+              <span class="ms-1">Bootstrap</span>
+            </a>
+            <ul class="collapse nav flex-column ms-3" id="bootstrapSubmenu" data-bs-parent="#menu">
+              <li><a href="grid.html" class="nav-link px-0">Grid</a></li>
+              <li><a href="components.html" class="nav-link px-0">Components</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="col main-content">
+      <a href="assignment1.html" class="btn btn-secondary mb-3">Back to Home</a>
+      <h1 class="fw-bold">Welcome to My Assignment Website</h1>
+      <p class="lead">Select a topic from the sidebar to explore HTML, CSS, and Bootstrap practice pages.</p>
+
+      <div class="accordion accordion-flush" id="accordionFlushExample">
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseOne">
+              HTML
+            </button>
+          </h2>
+          <div id="flush-collapseOne" class="accordion-collapse collapse" data-bs-parent="#accordionFlushExample">
+            <div class="accordion-body">
+              <p>HTML is the backbone of web pages. It uses tags to structure content.</p>
+              <ul>
+                <li><a href="list.html">List Example</a></li>
+                <li><a href="table.html">Table Example</a></li>
+                <li><a href="form.html">Form Example</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseTwo">
+              CSS
+            </button>
+          </h2>
+          <div id="flush-collapseTwo" class="accordion-collapse collapse" data-bs-parent="#accordionFlushExample">
+            <div class="accordion-body">
+              <p>CSS styles HTML elements to make pages visually appealing.</p>
+              <ul>
+                <li><a href="selectors.html">Selectors Example</a></li>
+                <li><a href="boxmodel.html">Box Model Example</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseThree">
+              Bootstrap
+            </button>
+          </h2>
+          <div id="flush-collapseThree" class="accordion-collapse collapse" data-bs-parent="#accordionFlushExample">
+            <div class="accordion-body">
+              <p>Bootstrap is a CSS framework that provides ready-to-use components and grid system.</p>
+              <ul>
+                <li><a href="grid.html">Grid Example</a></li>
+                <li><a href="components.html">Components Example</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="bg-dark text-white text-center p-4">
+  <div class="row">
+    <div class="col-md-4">
+      <h6>HTML</h6>
+      <p><a href="list.html">List</a> | <a href="table.html">Table</a> | <a href="form.html">Form</a></p>
+    </div>
+    <div class="col-md-4">
+      <h6>CSS</h6>
+      <p><a href="selectors.html">Selectors</a> | <a href="boxmodel.html">Box Model</a></p>
+    </div>
+    <div class="col-md-4">
+      <h6>Bootstrap</h6>
+      <p><a href="grid.html">Grid</a> | <a href="components.html">Components</a></p>
+    </div>
+  </div>
+  <hr class="border-light">
+  <p class="mb-0">© 2026 Static Website</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

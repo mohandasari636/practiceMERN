@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mean and Median</title>
+</head>
+<body>
+
+    <input type="text" id="Array" placeholder="Enter numbers separated by space">
+    <button onclick="calculate()">Calculate</button>
+    <p id="op"></p>
+
+    <script>
+        function calculate() {
+            let elements = document.getElementById("Array").value.split(" ").map(Number);
+            let sum = 0;
+
+            elements.forEach(element => {
+                sum += element;
+            });
+
+            let mean = sum / elements.length;
+            elements.sort((a, b) => a - b);
+
+            let median;
+            let mid = Math.floor(elements.length / 2);
+
+            if (elements.length % 2 === 0) {
+                median = (elements[mid - 1] + elements[mid]) / 2;
+            } else {
+                median = elements[mid];
+            }
+
+            document.getElementById("op").innerText =
+                "Mean = " + mean + " , Median = " + median;
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="demo"></div>
+    <script>
+        let greet = function(name) {
+            return `Hello, ${name}!`;
+        };
+
+        console.log(greet("Mohan")); 
+
+        setTimeout(function() {
+            console.log("This message is displayed after 1 seconds.");
+        }, 1000);
+
+        const sum = (x, y) => x + y;
+        console.log(sum(5, 3));
+
+        const greeting = (name = "from lendi" ) => `Hello, ${name}!`;
+        console.log(greeting());
+        console.log(greeting("Mohan dasari")); 
+
+        setInterval(() => {
+            console.log("This message is displayed every 2 seconds.");
+        }, 2000);
+
+        let output = document.getElementById("demo");
+
+        function test2(){
+            output.innerHTML += "This is a test 2 function starting";
+            output.innerHTML += "<br> This is a test 2 function ending";
+        }
+
+        function test1(){
+            output.innerHTML += "This is a test 1 function starting <br>";
+            test2();
+            output.innerHTML += "<br> This is a test 1 function ending";
+        }
+        test1();
+    </script>
+</body>
+</html>

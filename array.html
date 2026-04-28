@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #11998e, #38ef7d);
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .container {
+            background: #ffffff;
+            padding: 40px 50px;
+            border-radius: 18px;
+            box-shadow: 0 10px 28px rgba(17, 153, 142, 0.3);
+            text-align: center;
+            width: 300px;
+        }
+
+        h2 {
+            margin: 0 0 24px;
+            color: #11998e;
+            font-size: 20px;
+            letter-spacing: 0.5px;
+        }
+
+        button {
+            padding: 12px 36px;
+            background: linear-gradient(135deg, #11998e, #38ef7d);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            letter-spacing: 0.5px;
+        }
+
+        button:hover {
+            opacity: 0.88;
+        }
+
+        p {
+            margin-top: 16px;
+            font-size: 13px;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>JS Scope Test</h2>
+        <button onclick="test()">Test</button>
+        <p>Open console to see output</p>
+    </div>
+
+    <script>
+        //difference between var, let and const
+        function test(){
+            // // let a = 20;
+            // var a = 20;
+            // // const a = 20;
+            // {
+            //     // let a = 30;
+            //     var a = 30;
+            //     // const a = 30;
+            //     console.log(a);
+            // }
+            // console.log(a);
+
+            // const fruits = ["apple", "banana", "orange"];
+            // var fruits = ["apple", "banana", "orange"];
+            let fruits = ["apple", "banana", "orange"];
+            console.log(fruits);
+            {
+                // const fruits = ["grape", "melon", "kiwi"];
+                // var fruits = ["grape", "melon", "kiwi"];
+                let fruits = ["grape", "melon", "kiwi"];
+                console.log(fruits[1]);
+            }
+            console.log(fruits[1]);
+        }
+    </script>
+</body>
+</html>

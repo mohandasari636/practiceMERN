@@ -1,0 +1,175 @@
+<!doctype html>
+<html>
+<head>
+<title>Bootstrap Components Example</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+    body {
+        background: linear-gradient(135deg, #fdfbfb, #ebedee);
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .sidebar {
+        background: linear-gradient(180deg, #c94b4b, #4b134f) !important;
+        min-height: 100vh;
+        box-shadow: 4px 0 16px rgba(0,0,0,0.2);
+    }
+
+    .sidebar h5 {
+        color: #ffd6e0;
+        letter-spacing: 1px;
+        margin-top: 8px;
+    }
+
+    .sidebar .btn-secondary {
+        background: rgba(255,255,255,0.15);
+        border: 1px solid rgba(255,255,255,0.25);
+        color: white;
+    }
+
+    .sidebar .btn-secondary:hover {
+        background: rgba(255,255,255,0.28);
+    }
+
+    .sidebar .nav-link:hover {
+        color: #ffd6e0 !important;
+    }
+
+    .main-content {
+        padding: 32px 40px;
+    }
+
+    h1 {
+        color: #4b134f;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    h4 {
+        color: #c94b4b;
+        font-weight: 600;
+    }
+
+    /* Buttons */
+    .btn-primary {
+        background: linear-gradient(90deg, #c94b4b, #4b134f) !important;
+        border: none !important;
+    }
+
+    .btn-success {
+        background: linear-gradient(90deg, #11998e, #38ef7d) !important;
+        border: none !important;
+        color: #fff !important;
+    }
+
+    .btn-danger {
+        background: linear-gradient(90deg, #ff416c, #ff4b2b) !important;
+        border: none !important;
+    }
+
+    /* Alerts */
+    .alert-warning {
+        background: #fff8e1;
+        border-left: 4px solid #f7971e;
+        border-radius: 10px;
+        color: #7a4f00;
+    }
+
+    .alert-info {
+        background: #e8f4fd;
+        border-left: 4px solid #4b134f;
+        border-radius: 10px;
+        color: #4b134f;
+    }
+
+    /* Card */
+    .card {
+        border: none;
+        border-radius: 16px;
+        box-shadow: 0 6px 20px rgba(196,75,75,0.15);
+        overflow: hidden;
+    }
+
+    /* Inner Navbar */
+    .navbar.navbar-dark.bg-dark {
+        background: linear-gradient(90deg, #c94b4b, #4b134f) !important;
+        border-radius: 12px;
+    }
+
+    /* Footer */
+    footer {
+        background: linear-gradient(90deg, #c94b4b, #4b134f) !important;
+        color: white;
+        letter-spacing: 0.5px;
+    }
+</style>
+</head>
+<body>
+<div class="container-fluid">
+  <div class="row flex-nowrap">
+
+    <!-- Sidebar -->
+    <div class="col-auto col-md-3 col-xl-2 px-sm-2 px-0 sidebar">
+      <div class="d-flex flex-column px-3 pt-2">
+        <a href="index.html" class="btn btn-secondary mb-3">Back to Home</a>
+        <h5>Topics</h5>
+        <ul class="nav flex-column">
+          <li><a href="grid.html" class="nav-link text-white">Grid</a></li>
+          <li><a href="components.html" class="nav-link text-white">Components</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="col main-content">
+      <h1>Bootstrap Components Example</h1>
+      <p class="text-muted mb-4">Bootstrap provides ready-to-use UI components to build responsive websites quickly.</p>
+
+      <h4>Buttons</h4>
+      <button class="btn btn-primary me-2">Primary</button>
+      <button class="btn btn-success me-2">Success</button>
+      <button class="btn btn-danger">Danger</button>
+
+      <h4 class="mt-4">Alerts</h4>
+      <div class="alert alert-warning">This is a warning alert.</div>
+      <div class="alert alert-info">This is an info alert.</div>
+
+      <h4 class="mt-4">Cards</h4>
+      <div class="card" style="width: 18rem;">
+        <img src="https://via.placeholder.com/300x150" class="card-img-top" alt="Sample">
+        <div class="card-body">
+          <h5 class="card-title">Card Title</h5>
+          <p class="card-text">This is a simple card with image, title, and text.</p>
+          <a href="#" class="btn btn-primary">Go somewhere</a>
+        </div>
+      </div>
+
+      <h4 class="mt-4">Navbar</h4>
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+          <a class="navbar-brand" href="#">Navbar</a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav">
+              <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+              <li class="nav-item"><a class="nav-link" href="#">Features</a></li>
+              <li class="nav-item"><a class="nav-link" href="#">Pricing</a></li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+
+      <div style="height: 60px;"></div>
+    </div>
+  </div>
+</div>
+
+<footer class="bg-dark text-white text-center p-3 fixed-bottom">
+  © 2026 Static Website
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

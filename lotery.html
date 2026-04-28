@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lottery Game</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #eef1ff;
+        }
+        .card {
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 6px 24px rgba(26, 31, 94, 0.13) !important;
+        }
+        .card-body {
+            border-radius: 16px;
+        }
+        h1.h4 {
+            color: #1a1f5e;
+            font-weight: 700;
+        }
+        .form-label {
+            color: #2e3a8c;
+            font-weight: 500;
+        }
+        .form-control:focus {
+            border-color: #4a55d4;
+            box-shadow: 0 0 0 0.2rem rgba(74, 85, 212, 0.18);
+        }
+        .btn-primary {
+            background-color: #1a1f5e;
+            border-color: #1a1f5e;
+            border-radius: 8px;
+        }
+        .btn-primary:hover {
+            background-color: #2e3a8c;
+            border-color: #2e3a8c;
+        }
+        #op {
+            background-color: #dce3ff;
+            border: none;
+            color: #1a1f5e;
+            border-left: 4px solid #4a55d4;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-12 col-md-8 col-lg-5">
+                <div class="card shadow-sm">
+                    <div class="card-body p-4">
+                        <h1 class="h4 mb-3 text-center">Lottery Game</h1>
+                        <p class="text-muted text-center mb-4">Guess a number between 1 and 10.</p>
+
+                        <label for="name" class="form-label">Enter your guess</label>
+                        <input type="number" id="name" class="form-control" min="1" max="10" placeholder="Type a number from 1 to 10" />
+
+                        <div class="d-grid mt-3">
+                            <button type="button" class="btn btn-primary" onclick="buttonClicked()">Check Guess</button>
+                        </div>
+
+                        <div id="op" class="alert alert-secondary mt-4 mb-0" role="alert">Start guessing to see result.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let randomNum = Math.floor(Math.random() * 10) + 1;
+        let prizeMoney = 1000;
+
+        function resetRound() {
+            randomNum = Math.floor(Math.random() * 10) + 1;
+            prizeMoney = 1000;
+        }
+
+        function buttonClicked() {
+            const val = Number(document.getElementById('name').value);
+            const output = document.getElementById('op');
+            const difference = Math.abs(randomNum - val);
+
+            if (!Number.isInteger(val) || val < 1 || val > 10) {
+                output.innerText = 'Please enter a whole number between 1 and 10.';
+                return;
+            }
+
+            if (val === randomNum) {
+                output.innerText = `Congratulations! You guessed the number and won $${prizeMoney}! New round started.`;
+                resetRound();
+                return;
+            }
+
+            prizeMoney -= 100;
+
+            if (prizeMoney <= 0) {
+                output.innerText = `No prize money left. The correct number was ${randomNum}. New round started.`;
+                resetRound();
+            } else {
+                if (difference <= 1) {
+                    output.innerText = `Wrong guess, but too close! Remaining prize money: $${prizeMoney}`;
+                } else {
+                    output.innerText = `Wrong guess, too far! Remaining prize money: $${prizeMoney}`;
+                }
+            }
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

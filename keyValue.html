@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flower Table</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #fbc2eb, #a18cd1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .container {
+            padding: 40px 20px;
+        }
+
+        .card {
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 12px 32px rgba(161, 140, 209, 0.3);
+            background: rgba(255,255,255,0.92);
+        }
+
+        h1 {
+            color: #6b21a8;
+            font-weight: 700;
+        }
+
+        .text-muted {
+            color: #a78bca !important;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, #a18cd1, #fbc2eb) !important;
+            border: none !important;
+            color: #4a0072 !important;
+            font-weight: 600;
+            border-radius: 10px;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.88;
+        }
+
+        /* Generated table */
+        .table thead.table-dark th {
+            background: linear-gradient(90deg, #6b21a8, #a18cd1) !important;
+            color: white;
+            border: none;
+        }
+
+        .table-striped tbody tr:nth-of-type(odd) {
+            background-color: #fdf4ff;
+        }
+
+        .table-striped tbody tr:nth-of-type(even) {
+            background-color: #f3e8ff;
+        }
+
+        .table-hover tbody tr:hover {
+            background-color: #e9d5ff !important;
+        }
+
+        .table {
+            border-radius: 10px;
+            overflow: hidden;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-12 col-md-10 col-lg-8">
+                <div class="card">
+                    <div class="card-body p-4 p-md-5 text-center">
+                        <h1 class="h3 mb-2">Flower Details</h1>
+                        <p class="text-muted mb-4">Click the button to generate a Bootstrap table.</p>
+                        <button class="btn btn-primary btn-lg px-4" onclick="test()">Show Table</button>
+                        <div id="tableContent" class="mt-4"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function test() {
+            var arr = [{ flowers: "rose", color: "red" }, { flowers: "lily", color: "white" }, { flowers: "sunflower", color: "yellow" }, {flowers: "Tulip", color: "pink"}];
+
+            var start = "<div class='table-responsive'><table class='table table-striped table-hover table-bordered align-middle shadow-sm bg-white'><thead class='table-dark'><tr><th>Flowers</th><th>Color</th></tr></thead><tbody>";
+            var end = "</tbody></table></div>";
+            var table = "";
+            for (var i = 0; i < arr.length; i++) {
+                table += "<tr><td>" + arr[i].flowers + "</td><td>" + arr[i].color + "</td></tr>";
+            }
+
+            document.getElementById("tableContent").innerHTML = start + table + end;
+        }
+    </script>
+</body>
+
+</html>

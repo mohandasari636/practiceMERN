@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live DOM Playground</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #eef1ff;
+        }
+        .card {
+            border-radius: 16px !important;
+            box-shadow: 0 6px 24px rgba(26, 31, 94, 0.13) !important;
+        }
+        h1.h2 {
+            color: #1a1f5e;
+            font-weight: 700;
+        }
+        .form-label {
+            color: #2e3a8c;
+            font-weight: 500;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: #4a55d4;
+            box-shadow: 0 0 0 0.2rem rgba(74,85,212,0.18);
+        }
+        .btn-primary {
+            background-color: #1a1f5e;
+            border-color: #1a1f5e;
+        }
+        .btn-primary:hover {
+            background-color: #2e3a8c;
+            border-color: #2e3a8c;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-12 col-lg-9 col-xl-8">
+                <div class="card shadow border-0 rounded-4">
+                    <div class="card-body p-4 p-md-5">
+                        <div class="text-center mb-4">
+                            <h1 class="h2 mb-2">Live DOM Playground</h1>
+                            <p class="text-muted mb-0">Type, choose colors, and change the preview in real time.</p>
+                        </div>
+
+                        <div class="row g-3 align-items-end mb-4">
+                            <div class="col-12 col-md-6">
+                                <label for="string" class="form-label">Text</label>
+                                <input type="text" id="string" class="form-control form-control-lg" placeholder="Enter the text" />
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <label for="colorPicker" class="form-label">Text Color</label>
+                                <input type="color" id="colorPicker" class="form-control form-control-color w-100" />
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <label for="bgColor" class="form-label">Background</label>
+                                <input type="color" id="bgColor" class="form-control form-control-color w-100" />
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="sizeSelect" class="form-label">Text Size</label>
+                            <select id="sizeSelect" class="form-select form-select-lg">
+                                <option value="small">small</option>
+                                <option value="medium" selected>medium</option>
+                                <option value="large">large</option>
+                                <option value="larger">larger</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <input type="checkbox" name="bold" id="bold"><label for="bold">Bold</label>
+                            <input type="checkbox" name="italic" id="italic"><label for="italic">Italic</label>
+                        </div>
+
+                        <div id="previewContainer" style="text-align: center; padding: 40px; background-color: #e9ecef; border-radius: 8px;">
+                            <p id="text" class="mb-0 fw-bold">hi</p>
+                        </div>
+
+                        <div>
+                            <button class="btn btn-primary mt-4" onclick="window.print()">Apply Changes</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function changeText() {
+            var textElement = document.getElementById("text");
+            var previewContainer = document.getElementById("previewContainer");
+            var textInput = document.getElementById("string");
+            var colorPicker = document.getElementById("colorPicker");
+            var bgColorPicker = document.getElementById("bgColor");
+            var sizeSelect = document.getElementById("sizeSelect");
+
+            sizeSelect.addEventListener("change", function () {
+                var selectedSize = this.value;
+                if (selectedSize === "small") {
+                    textElement.style.fontSize = "12px";
+                } else if (selectedSize === "medium") {
+                    textElement.style.fontSize = "24px";
+                } else if (selectedSize === "large") {
+                    textElement.style.fontSize = "32px";
+                } else if (selectedSize === "larger") {
+                    textElement.style.fontSize = "48px";
+                }
+            });
+
+            textInput.addEventListener("input", function () {
+                var str = this.value;
+                textElement.textContent = str;
+            });
+
+            colorPicker.addEventListener("input", function () {
+                var color = this.value;
+                textElement.style.color = color;
+            });
+
+            bgColorPicker.addEventListener("input", function () {
+                var bgColor = this.value;
+                previewContainer.style.backgroundColor = bgColor;
+            });
+
+            document.getElementById("bold").addEventListener("change", function () {
+                if (this.checked) {
+                    textElement.style.fontWeight = "bold";
+                } else {
+                    textElement.style.fontWeight = "normal";
+                }
+            });
+
+            document.getElementById("italic").addEventListener("change", function () {
+                if (this.checked) {
+                    textElement.style.fontStyle = "italic";
+                } else {
+                    textElement.style.fontStyle = "normal";
+                }
+            });
+
+        }
+
+        changeText();
+    </script>
+
+</body>
+
+</html>

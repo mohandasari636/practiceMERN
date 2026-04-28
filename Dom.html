@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #360033, #0b8793);
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px;
+            box-sizing: border-box;
+        }
+
+        .container {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.18);
+            border-radius: 20px;
+            padding: 36px 40px;
+            width: 100%;
+            max-width: 560px;
+            box-shadow: 0 10px 32px rgba(0,0,0,0.35);
+            color: #f0f0f0;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 10px 14px;
+            border: 2px solid rgba(255,255,255,0.25);
+            border-radius: 10px;
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+            font-size: 15px;
+            outline: none;
+            box-sizing: border-box;
+        }
+
+        input[type="text"]:focus {
+            border-color: #0b8793;
+        }
+
+        input[type="text"]::placeholder {
+            color: rgba(255,255,255,0.4);
+        }
+
+        button {
+            padding: 9px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-right: 8px;
+            margin-top: 6px;
+            transition: opacity 0.15s;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+
+        #myButton {
+            background: linear-gradient(90deg, #360033, #0b8793);
+            color: white;
+        }
+
+        .btn-test {
+            background: linear-gradient(90deg, #0b8793, #360033);
+            color: white;
+        }
+
+        .btn-change {
+            background: linear-gradient(90deg, #f7971e, #ffd200);
+            color: #333;
+        }
+
+        .btn-remove {
+            background: linear-gradient(90deg, #ff416c, #ff4b2b);
+            color: white;
+        }
+
+        .demo {
+            color: #a5f3fc;
+            font-size: 15px;
+            margin: 14px 0;
+        }
+
+        img {
+            border-radius: 12px;
+            display: block;
+            margin: 10px 0;
+            max-width: 100%;
+        }
+
+        #description {
+            margin-top: 10px;
+        }
+
+        hr {
+            border-color: rgba(255,255,255,0.1);
+            margin: 20px 0;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <input type="text" id="string" placeholder="Type something..." />
+        <br /><br />
+        <button class="btn-test" onclick="test()">Test</button>
+
+        <div>
+            <p class="demo">This is a paragraph</p>
+        </div>
+
+        <hr>
+
+        <img src="./lendi_college.jpeg" alt="image" height="200" width="500" id="myImage1" /><br />
+        <button class="btn-change" onclick="changeImage()">Change Image</button>
+        <button class="btn-remove" onclick="removeImage()">Remove Image</button>
+
+        <br /><br />
+        <hr>
+
+        <img src="./lendi_college.jpeg" alt="image" height="200" width="500" id="myImage" /><br /><br />
+        <button onclick="generateDesc()" id="myButton">generate</button><br /><br />
+        <div id="description"></div>
+    </div>
+
+    <script>
+        function test() {
+            var str = document.getElementById("string").value;
+            var p = document.getElementsByClassName("demo");
+            p[0].textContent = str;
+        }
+
+        function changeImage() {
+            document.getElementById("myImage1").src = "./pexels-pok-rie-33563-2049422.jpg";
+        }
+
+        function removeImage(){
+            if(document.getElementById("myImage1") === null){
+                alert("Image is already removed!");
+                return;
+            }
+            document.getElementById("myImage1").remove();
+        }
+
+        function generateDesc(){
+            let newPara = document.createElement("p");
+            newPara.textContent = "This is Lendi College, a prestigious institution known for its academic excellence and vibrant campus life. It offers a wide range of programs and fosters a supportive community for students to thrive.";
+            document.getElementById("description").appendChild(newPara);
+
+            document.getElementById("myImage").style.border = "5px solid black";
+            document.getElementById("myImage").style.borderRadius = "20px";
+            document.getElementById("description").style.fontSize = "18px";
+            document.getElementById("description").style.textAlign = "center";
+            document.getElementById("description").style.color = "cyan";
+            document.getElementById("description").style.fontWeight = "bold";
+
+            document.getElementById("myButton").addEventListener("click", function() {
+                alert("Dynamically added an element!");
+            });
+        }
+    </script>
+</body>
+
+</html>
